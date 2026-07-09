@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhriti Madireddy</title>
+<meta name="description" content="Dhriti Madireddy — CS × Econometrics, UMass Amherst. I build applied AI and backend systems with real users.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c12;
+  --bg2:#0e1119;
+  --text:#e9ecf2;
+  --dim:#9aa3b5;
+  --faint:#5a6275;
+  --accent:#aec6f5;
+  --accent-warm:#e9d5b8;
+  --line:rgba(233,236,242,.09);
+  --maxw:1000px;
+  --serif:"Instrument Serif",serif;
+  --sans:"Instrument Sans",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-weight:400;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit}
+
+/* ---------- field canvas (hero signature) ---------- */
+#field{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,nav,header,footer{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 2.2rem;
+  background:linear-gradient(to bottom, rgba(10,12,18,.85), rgba(10,12,18,0));
+}
+nav .logo{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-decoration:none;color:var(--dim);transition:color .3s}
+nav .logo:hover{color:var(--text)}
+nav ul{display:flex;gap:2.2rem;list-style:none}
+nav ul a{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);text-decoration:none;position:relative;transition:color .3s;
+}
+nav ul a::after{
+  content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+nav ul a:hover{color:var(--text)}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+a:focus-visible{outline:1.5px solid var(--accent);outline-offset:4px;border-radius:2px}
+
+/* ---------- hero ---------- */
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 2.2rem}
+.hero{max-width:var(--maxw);margin:0 auto;width:100%}
+.eyebrow{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:2rem;
+  opacity:0;animation:fade 1.2s .1s ease forwards;
+}
+.eyebrow b{color:var(--accent);font-weight:400}
+h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(3.2rem,9.5vw,7.4rem);line-height:1.04;letter-spacing:-.015em;
+  max-width:14ch;
+  opacity:0;animation:fade 1.4s .3s ease forwards;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{
+  margin-top:2rem;max-width:34rem;font-size:1.06rem;color:var(--dim);
+  opacity:0;animation:fade 1.4s .6s ease forwards;
+}
+.hero-sub b{color:var(--text);font-weight:500}
+.hero-links{
+  margin-top:3rem;display:flex;flex-wrap:wrap;gap:2.2rem;
+  opacity:0;animation:fade 1.4s .85s ease forwards;
+}
+.hero-links a{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--dim);
+  text-decoration:none;padding-bottom:4px;position:relative;transition:color .3s;
+}
+.hero-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--faint);transition:background .3s;
+}
+.hero-links a:hover{color:var(--text)}
+.hero-links a:hover::after{background:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll-cue{
+  position:absolute;bottom:2.4rem;left:2.2rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:var(--faint);
+  opacity:0;animation:fade 1.4s 1.2s ease forwards;
+}
+
+/* ---------- sections ---------- */
+section{padding:7rem 2.2rem}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:1.4rem;margin-bottom:3.4rem}
+.sec-head .idx{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.16em}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+/* ---------- about ---------- */
+#about .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:4.5rem}
+#about p{font-size:1.05rem;color:var(--dim);margin-bottom:1.3rem;max-width:38rem}
+#about p b{color:var(--text);font-weight:500}
+.stats{display:flex;flex-direction:column;gap:2rem;border-left:1px solid var(--line);padding-left:2.2rem}
+.stat .v{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--accent)}
+.stat .l{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:.5rem}
+
+/* ---------- work ---------- */
+.project{
+  display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:3rem;
+  padding:3rem 0;border-top:1px solid var(--line);
+  transition:padding-left .5s cubic-bezier(.22,1,.36,1);
+}
+.project:last-child{border-bottom:1px solid var(--line)}
+.project:hover{padding-left:.8rem}
+.p-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-warm);margin-bottom:.9rem}
+.project h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.2;margin-bottom:1rem}
+.project p{color:var(--dim);max-width:38rem;font-size:.98rem}
+.p-stack{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.p-stack span{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--faint);
+  border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;transition:color .3s,border-color .3s;
+}
+.project:hover .p-stack span{color:var(--dim);border-color:rgba(174,198,245,.25)}
+.p-metrics{display:flex;flex-direction:column;gap:1.5rem;justify-content:center}
+.p-metrics .v{font-family:var(--serif);font-size:1.8rem;line-height:1;color:var(--accent)}
+.p-metrics .l{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:.35rem}
+
+/* ---------- experience ---------- */
+.xp{display:grid;grid-template-columns:190px 1fr;gap:2.6rem;padding:2.4rem 0;border-top:1px solid var(--line)}
+.xp:last-of-type{border-bottom:1px solid var(--line)}
+.xp .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--faint);padding-top:.5rem}
+.xp h3{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.xp .org{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.06em;margin:.35rem 0 .8rem}
+.xp p{color:var(--dim);max-width:40rem;font-size:.96rem}
+.lead-note{margin-top:2.8rem;font-family:var(--mono);font-size:.78rem;color:var(--faint);letter-spacing:.04em;max-width:46rem;line-height:2.1}
+.lead-note b{color:var(--dim);font-weight:500}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.8rem}
+.skill-col h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+.skill-col ul{list-style:none}
+.skill-col li{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--dim)}
+
+/* ---------- contact ---------- */
+#contact{padding-bottom:8rem}
+#contact .big{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;margin-bottom:1.6rem;max-width:16ch}
+#contact .big em{font-style:italic;color:var(--accent)}
+#contact p{color:var(--dim);max-width:34rem;margin-bottom:2.6rem;font-size:1.02rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:2.4rem}
+.contact-links a{
+  font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--text);
+  text-decoration:none;padding-bottom:5px;border-bottom:1px solid var(--faint);
+  transition:border-color .3s,color .3s;
+}
+.contact-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+footer{
+  padding:2.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid var(--line);
+}
+footer span{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--faint)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .eyebrow,h1,.hero-sub,.hero-links,.scroll-cue{opacity:1;animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  #field{display:none}
+}
+@media (max-width:860px){
+  nav ul{display:none}
+  #about .grid{grid-template-columns:1fr;gap:2.8rem}
+  .stats{flex-direction:row;flex-wrap:wrap;gap:1.8rem 2.8rem;border-left:none;border-top:1px solid var(--line);padding:1.8rem 0 0}
+  .project{grid-template-columns:1fr;gap:1.6rem}
+  .project:hover{padding-left:0}
+  .p-metrics{flex-direction:row;flex-wrap:wrap;gap:1.6rem 2.6rem}
+  .xp{grid-template-columns:1fr;gap:.5rem}
+  .skill-grid{grid-template-columns:1fr;gap:2.2rem}
+  section{padding:4.8rem 1.4rem}
+  header{padding:0 1.4rem}
+  .scroll-cue{left:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="field" aria-hidden="true"></canvas>
+
+<nav>
+  <a class="logo" href="#top">dhriti madireddy</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Toolkit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="top">
+  <div class="hero">
+    <div class="eyebrow">CS × Econometrics <b>·</b> UMass Amherst <b>·</b> Applied AI</div>
+    <h1>Dhriti <em>Madireddy.</em></h1>
+    <p class="hero-sub">Most recently: an <b>LLM assistant serving 500+ staff</b> at a Massachusetts state agency — a full serverless AWS stack, shipped, monitored, and iterated against real user feedback.</p>
+    <div class="hero-links">
+      <a href="mailto:dmadireddy@umass.edu">dmadireddy@umass.edu</a>
+      <a href="https://linkedin.com/in/mdhritireddy" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/mdhritireddy7" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">01</span><h2>About</h2><div class="rule"></div></div>
+    <div class="grid">
+      <div class="reveal">
+        <p>I'm a dual-degree graduate of UMass Amherst's Commonwealth Honors College — <b>BS in Computer Science, BA in Econometrics and Quantitative Economics</b>. I like working where the two meet: systems that have to be technically sound and hold up in the real world.</p>
+        <p>Through <b>AI for the Commonwealth</b>, I delivered and operated an LLM-powered chatbot for the Massachusetts Department of Unemployment Assistance — role-based access, monitoring, cost optimization, and a pilot rollout measured against real user feedback. Before that, I built predictive-maintenance ML models with <b>MathWorks</b> through Break Through Tech AI at MIT.</p>
+        <p>Along the way I led a 12+ person course staff as Head UCA, served as president of UMass's Public Interest Technology Club, ran logistics for a 1,000+ person hackathon, and wrote an honors thesis on how institutions shape AI adoption — using Massachusetts itself as the case.</p>
+      </div>
+      <div class="stats reveal d1">
+        <div class="stat"><div class="v" data-count="500" data-suffix="+">0</div><div class="l">state staff enabled</div></div>
+        <div class="stat"><div class="v" data-count="80" data-suffix="%">0</div><div class="l">positive user feedback</div></div>
+        <div class="stat"><div class="v" data-count="12" data-suffix="+">0</div><div class="l">course staff led</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">02</span><h2>Selected work</h2><div class="rule"></div></div>
+
+    <article class="project reveal">
+      <div>
+        <div class="p-tag">Production AI · Government</div>
+        <h3>DUA Policy Chatbot — AI for the Commonwealth</h3>
+        <p>Delivered and operated a production LLM-powered chatbot for the Massachusetts Department of Unemployment Assistance, enabling 500+ staff to retrieve policy and procedural guidance through source-cited natural-language queries. Implemented the serverless AWS stack — Bedrock (Claude), Lambda, API Gateway, DynamoDB, S3, Cognito, CloudWatch, WAF — with role-based access control, monitoring, and alerting, then ran the pilot rollout and usage-based cost optimization.</p>
+        <div class="p-stack"><span>AWS Bedrock</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>CloudWatch</span></div>
+      </div>
+      <div class="p-metrics">
+        <div><div class="v" data-count="190" data-suffix="+">0</div><div class="l">real user sessions</div></div>
+        <div><div class="v" data-count="4.3" data-decimals="1" data-suffix="/5">0</div><div class="l">user rating</div></div>
+        <div><div class="v" data-count="17" data-prefix="~$">0</div><div class="l">per user / month</div></div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <div class="p-tag">Machine Learning · Predictive Maintenance</div>
+        <h3>Motor Fault Detection — MathWorks × BTTAI @ MIT</h3>
+        <p>Built an ML workflow to detect rotor faults in three-phase induction motors from electrical and vibration time-series data. Applied band-pass filtering, envelope extraction, and synthetic signal generation in MATLAB/Simulink. A tuned KNN outperformed LSTM and CNN baselines at lower computational cost for real-time deployment.</p>
+        <div class="p-stack"><span>MATLAB</span><span>Simulink</span><span>Signal Processing</span><span>KNN</span></div>
+      </div>
+      <div class="p-metrics">
+        <div><div class="v" data-count="87.5" data-decimals="1" data-suffix="%">0</div><div class="l">validation accuracy</div></div>
+        <div><div class="v" data-count="88.4" data-decimals="1" data-suffix="%">0</div><div class="l">precision</div></div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <div class="p-tag">NLP · Finance</div>
+        <h3>Reddit Penny-Stock Stance Classifier</h3>
+        <p>Built an NLP system to infer BUY / SELL / HOLD / OTHER investor intent from 44K+ noisy Reddit finance posts across 7 subreddits. Designed the full preprocessing pipeline — normalization, ticker extraction, false-positive filtering, multi-ticker expansion — then trained and evaluated FinBERT with weak-to-gold supervision on imbalanced data.</p>
+        <div class="p-stack"><span>FinBERT</span><span>Weak Supervision</span><span>Pandas</span><span>NLP</span></div>
+      </div>
+      <div class="p-metrics">
+        <div><div class="v" data-count="44" data-suffix="K+">0</div><div class="l">raw posts</div></div>
+        <div><div class="v" data-count="31" data-suffix="K+">0</div><div class="l">clean samples</div></div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <div class="p-tag">Backend · Mobile</div>
+        <h3>Event Tracker — iOS Event Discovery Platform</h3>
+        <p>Implemented backend application logic and REST APIs for event creation, search, filtering, RSVPs, friendships, and access control using Node.js, Express, and PostgreSQL. Owned backend-database integration — API contracts, request schema validation, relational schema alignment — with Jest unit tests against mocked PostgreSQL.</p>
+        <div class="p-stack"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Jest</span></div>
+      </div>
+      <div class="p-metrics"></div>
+    </article>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">03</span><h2>Research</h2><div class="rule"></div></div>
+
+    <article class="project reveal">
+      <div>
+        <div class="p-tag">Honors Thesis · Economics</div>
+        <h3>The Role of Institutions in the Adoption and Diffusion of Artificial Intelligence</h3>
+        <p>The case of the Commonwealth of Massachusetts. This thesis examines why the gap between AI's recognized potential and its productive deployment is institutional, not technological — analyzing the Healey-Driscoll Administration's 2024–2026 AI strategy across four dimensions: infrastructure (the AI Compute Resource, the Data Commons Collaborative), governance (the FutureTech Act, the EOTSS Enterprise GenAI Policy), workforce development (the Mass AI Hub, university partnerships), and economic development (Sector Spark grants). Grounded in institutional economics and Rogers' diffusion theory, and informed by firsthand participation in the AI for the Commonwealth program, it argues that effective AI diffusion requires coordinated institutional action at multiple levels simultaneously.</p>
+        <div class="p-stack"><span>Institutional Economics</span><span>Diffusion Theory</span><span>Technology Policy</span><span>Case Study</span></div>
+        <p style="margin-top:1.4rem"><a href="thesis-presentation.pdf" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px">View the thesis presentation ↗</a></p>
+      </div>
+      <div class="p-metrics">
+        <div><div class="v">2024–26</div><div class="l">period studied</div></div>
+        <div><div class="v">May '26</div><div class="l">Commonwealth Honors College</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">04</span><h2>Experience</h2><div class="rule"></div></div>
+
+    <div class="xp reveal">
+      <div class="when">MAR 2025 — AUG 2025</div>
+      <div>
+        <h3>EOTTS AI Intern</h3>
+        <div class="org">AI for the Commonwealth · UMass Amherst × Mass. Executive Office of Technology Services & Security</div>
+        <p>Delivered and operated the DUA policy chatbot — pilot rollout, monitoring, cost analysis, and iteration against 190+ real user sessions with 80% positive feedback.</p>
+      </div>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when">JAN 2025 — MAY 2026</div>
+      <div>
+        <h3>Head Undergraduate Course Assistant</h3>
+        <div class="org">Manning College of Information & Computer Sciences, UMass Amherst</div>
+        <p>Led a team of 12+ UCAs and TAs supporting 200+ students in a large systems course — memory, concurrency, processes, synchronization — managing lab coverage, office hours, and grading workflows.</p>
+      </div>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when">AUG 2024 — DEC 2024</div>
+      <div>
+        <h3>AI Studio Fellow</h3>
+        <div class="org">MathWorks · Break Through Tech AI Program @ MIT</div>
+        <p>Developed and evaluated the motor fault detection workflow — signal preprocessing, feature engineering, and model selection for predictive maintenance under real-time constraints.</p>
+      </div>
+    </div>
+
+    <p class="lead-note reveal">ALSO — <b>President, Public Interest Technology Club @ UMass</b>: initiatives at the intersection of technology and public good · <b>Logistics Director, HackUMass XII</b>: a 36-hour hackathon with 1,000+ participants.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">05</span><h2>Toolkit</h2><div class="rule"></div></div>
+    <div class="skill-grid">
+      <div class="skill-col reveal">
+        <h3>Languages</h3>
+        <ul><li>Python</li><li>Java</li><li>JavaScript / TypeScript</li><li>C</li><li>SQL</li><li>LaTeX · Stata</li></ul>
+      </div>
+      <div class="skill-col reveal d1">
+        <h3>ML & Data</h3>
+        <ul><li>PyTorch · TensorFlow</li><li>Scikit-learn</li><li>Pandas · NumPy · Matplotlib</li><li>NLP · Computer Vision</li><li>Econometrics</li></ul>
+      </div>
+      <div class="skill-col reveal d2">
+        <h3>Cloud & Systems</h3>
+        <ul><li>AWS — Bedrock, Lambda, API Gateway</li><li>S3 · DynamoDB · Cognito · OpenSearch</li><li>Docker · Git</li><li>Node.js · Express</li><li>MySQL</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="big">Let's build something <em>real.</em></div>
+    <p>I'm looking for roles in software engineering and applied AI/ML — teams where the systems ship and the data is messy. My inbox is open.</p>
+    <div class="contact-links">
+      <a href="mailto:dmadireddy@umass.edu">Email me</a>
+      <a href="https://linkedin.com/in/mdhritireddy" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/mdhritireddy7" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 DHRITI MADIREDDY</span>
+  <span>AMHERST, MA</span>
+</footer>
+
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============================================================
+     Signature: a quiet drifting particle field.
+     Fine points of light drift slowly like dust in a sunbeam.
+     Near the cursor they wake — brightening slightly and forming
+     faint constellations — then dissolve back as you move on.
+     ============================================================ */
+  if(!reduced){
+    const c = document.getElementById('field');
+    const ctx = c.getContext('2d');
+    let w, h, dpr, pts = [];
+    const mouse = {x:-9999, y:-9999};
+    const LINK = 110;      // px radius for constellation links near cursor
+    const WAKE = 190;      // px radius in which particles brighten
+
+    function size(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      c.width = w*dpr; c.height = h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const target = Math.min(110, Math.floor(w*h/16000));
+      while(pts.length < target) pts.push(make());
+      pts.length = target;
+    }
+    function make(){
+      return {
+        x: Math.random()*w, y: Math.random()*h,
+        vx: (Math.random()-.5)*.12, vy: (Math.random()-.5)*.12,
+        r: .6 + Math.random()*1.1,
+        tw: Math.random()*Math.PI*2,          // twinkle phase
+        tws: .003 + Math.random()*.006        // twinkle speed
+      };
+    }
+    addEventListener('resize', size); size();
+    addEventListener('mousemove', e=>{mouse.x=e.clientX; mouse.y=e.clientY;}, {passive:true});
+    addEventListener('mouseleave', ()=>{mouse.x=-9999; mouse.y=-9999;});
+
+    function frame(){
+      ctx.clearRect(0,0,w,h);
+
+      // faint constellation lines between awakened neighbours
+      for(let i=0;i<pts.length;i++){
+        const a = pts[i];
+        const da = Math.hypot(a.x-mouse.x, a.y-mouse.y);
+        if(da > WAKE) continue;
+        for(let j=i+1;j<pts.length;j++){
+          const b = pts[j];
+          const d = Math.hypot(a.x-b.x, a.y-b.y);
+          if(d < LINK && Math.hypot(b.x-mouse.x,b.y-mouse.y) < WAKE){
+            const alpha = (1 - d/LINK) * (1 - da/WAKE) * .28;
+            ctx.strokeStyle = `rgba(174,198,245,${alpha})`;
+            ctx.lineWidth = .6;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+
+      // particles
+      for(const p of pts){
+        p.x += p.vx; p.y += p.vy; p.tw += p.tws;
+        if(p.x<-10) p.x=w+10; if(p.x>w+10) p.x=-10;
+        if(p.y<-10) p.y=h+10; if(p.y>h+10) p.y=-10;
+
+        const d = Math.hypot(p.x-mouse.x, p.y-mouse.y);
+        const wake = d < WAKE ? (1 - d/WAKE) : 0;
+        const twinkle = .5 + Math.sin(p.tw)*.5;               // 0..1
+        const alpha = .06 + twinkle*.10 + wake*.5;
+        const r = p.r + wake*.9;
+
+        ctx.beginPath();
+        ctx.fillStyle = wake > .02
+          ? `rgba(174,198,245,${alpha})`
+          : `rgba(233,236,242,${alpha})`;
+        ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  /* ---- reveal on scroll ---- */
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---- count-up numbers ---- */
+  const nio = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target; nio.unobserve(el);
+      const end=parseFloat(el.dataset.count);
+      const dec=parseInt(el.dataset.decimals||'0');
+      const pre=el.dataset.prefix||''; const suf=el.dataset.suffix||'';
+      if(reduced){ el.textContent=pre+end.toFixed(dec)+suf; return; }
+      const dur=1400, t0=performance.now();
+      (function tick(now){
+        const p=Math.min(1,(now-t0)/dur);
+        const eased=1-Math.pow(1-p,3);
+        el.textContent=pre+(end*eased).toFixed(dec)+suf;
+        if(p<1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>nio.observe(el));
+})();
+</script>
+</body>
+</html>
